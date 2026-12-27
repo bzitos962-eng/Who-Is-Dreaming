@@ -1,0 +1,67 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.19.7'
+}
+
+version = '1.0.0'
+base.archivesName = 'WhoIsDreaming'
+
+// -Ppasta=build_teste monta em outra pasta: da para testar sem mexer no jogo que esta aberto
+if (project.hasProperty('pasta'))
+    layout.buildDirectory = file(project.property('pasta'))
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets {
+    fotos {                                   // o jogo se testa e se fotografa sozinho (Fotografo.java); nao vai no mod
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.output + main.runtimeClasspath
+    }
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/quemsonha.accesswidener')
+    mods {
+        quemsonha { sourceSet sourceSets.main }
+        quemsonhafotos { sourceSet sourceSets.fotos }
+    }
+    runs {
+        client {
+            client()
+            runDir = 'run'
+        }
+        fotos {
+            client()
+            source sourceSets.fotos
+            runDir = 'run_fotos/' + (project.findProperty('parte') ?: '1')   // -Pparte=2: outra pasta, para testar partes ao mesmo tempo
+            vmArg '-Xmx2G'
+            environmentVariable 'ALSOFT_DRIVERS', 'null'         // nao encosta no aparelho de som do computador
+            def grande = project.findProperty('parte') in ['14', '48']      // a 14 tira a foto do fundo do menu
+            programArgs '--width', grande ? '1920' : '1280', '--height', grande ? '1080' : '720'
+        }
+    }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.1'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.20.1'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.116.19+1.21.1'
+}
+
+processResources {
+    inputs.property 'version', version
+    filesMatching('fabric.mod.json') { expand version: inputs.properties.version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// abre o .jar pronto num Minecraft de verdade (fora do ambiente de programar), para conferir antes de publicar: -Pmundo=pasta entra direto nele
+tasks.register('jogoPronto', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    mods.from(configurations.detachedConfiguration(dependencies.create('net.fabricmc.fabric-api:fabric-api:0.116.19+1.21.1')).tap { transitive = false })
+    runDir = file('run_fotos/pronto')
+    jvmArgs.add('-Xmx2G')
+    if (project.hasProperty('mundo'))
+        programArgs.addAll('--quickPlaySingleplayer', project.property('mundo'))
+}

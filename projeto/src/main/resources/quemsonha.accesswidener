@@ -1,0 +1,9 @@
+accessWidener v2 named
+accessible method net/minecraft/client/Camera setPosition (Lnet/minecraft/world/phys/Vec3;)V
+accessible method net/minecraft/client/Camera setRotation (FF)V
+accessible field net/minecraft/client/Camera detached Z
+accessible field net/minecraft/client/sounds/MusicManager nextSongDelay I
+accessible method net/minecraft/client/renderer/GameRenderer loadEffect (Lnet/minecraft/resources/ResourceLocation;)V
+accessible field net/minecraft/client/model/WolfModel head Lnet/minecraft/client/model/geom/ModelPart;
+accessible field net/minecraft/client/sounds/MusicManager currentMusic Lnet/minecraft/client/resources/sounds/SoundInstance;
+accessible field net/minecraft/client/resources/sounds/AbstractSoundInstance volume F

@@ -1,0 +1,1 @@
+{ "schemaVersion": 1, "id": "quemsonhafotos", "version": "1", "entrypoints": { "client": ["quemsonha.cliente.Fotografo"] } }

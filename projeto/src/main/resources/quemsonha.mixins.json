@@ -1,0 +1,1 @@
+{ "required": true, "package": "quemsonha.mixin", "compatibilityLevel": "JAVA_21", "mixins": ["MundoMixin", "AguaMixin"], "client": ["CameraMixin", "GuiMixin", "GuiaMixin", "GameRendererMixin", "InicioMixin", "FundoMixin", "NevoaMixin", "CeuMixin", "SomMixin"], "injectors": { "defaultRequire": 1 } }

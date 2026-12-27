@@ -1,0 +1,9 @@
+build/
+build_teste/
+run/
+run_fotos/
+.gradle/
+__pycache__/
+*.pyc
+build_fotos/
+.gradle_*/

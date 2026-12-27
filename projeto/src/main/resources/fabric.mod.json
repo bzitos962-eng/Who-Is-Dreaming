@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "quemsonha",
+  "version": "${version}",
+  "name": "Quem Está Sonhando?",
+  "description": "Um dia comum com o seu cachorro. Ele fareja lembranças que não são suas. Ou são?",
+  "authors": ["Felipe S.V"],
+  "license": "All Rights Reserved",
+  "icon": "assets/quemsonha/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["quemsonha.QuemSonha"],
+    "client": ["quemsonha.cliente.Cliente"]
+  },
+  "mixins": ["quemsonha.mixins.json"],
+  "accessWidener": "quemsonha.accesswidener",
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "1.21.1", "java": ">=21", "fabric-api": "*" }
+}

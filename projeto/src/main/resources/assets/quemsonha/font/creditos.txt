@@ -1,0 +1,8 @@
+Letras usadas nas falas, convertidas e renomeadas. Fraunces, Cormorant Garamond, Fredoka e Barlow: SIL Open Font License 1.1 (https://openfontlicense.org). Special Elite: Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+fala.ttf: Fraunces. Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
+titulo.ttf: Fraunces. Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
+carta.ttf: Cormorant Garamond Light Medium. Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+maquina.ttf: Special Elite. Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic (AOETI). All rights reserved. Available under the Apache 2.0 licence.http://www.apache.org/licenses/LICENSE-2.0.html
+agua.ttf: Cormorant Garamond Light. Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+festa.ttf: Fredoka Light. Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
+leito.ttf: Barlow. Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
