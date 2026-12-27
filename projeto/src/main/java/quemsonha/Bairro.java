@@ -178,7 +178,7 @@ public class Bairro {
 		if (era < 6) {
 			Bairro b = new Bairro(m);
 			novos(b);
-			b.placa(-54, G + 1, 3, Direction.EAST, "TRILHA DO LAGO", "alagada", "por causa", "da chuva");
+			b.placa(-54, G + 1, 3, Direction.EAST, "lago");
 			b.terminar();
 		}
 		if (m.getBlockState(p(54, G + 1, 3)).is(Blocks.OAK_WALL_SIGN))                         // a praca nao e nova: so fechou por causa da chuva
@@ -283,7 +283,7 @@ public class Bairro {
 				por(55 * lado, G + 1, z, z % 2 == 0 ? Blocks.ORANGE_CONCRETE : Blocks.WHITE_CONCRETE);
 			}
 		avisoPraca();
-		placa(-54, G + 1, 3, Direction.EAST, "TRILHA DO LAGO", "alagada", "por causa", "da chuva");
+		placa(-54, G + 1, 3, Direction.EAST, "lago");
 	}
 
 	/** cerca baixa, para a praca aparecer do outro lado, e a placa dizendo por que esta fechada */
@@ -293,15 +293,15 @@ public class Bairro {
 			por(55, G, z, poste ? Blocks.WHITE_CONCRETE : Blocks.SPRUCE_FENCE);
 			por(55, G + 1, z, poste ? Blocks.ORANGE_CONCRETE : Blocks.AIR);
 		}
-		placa(54, G + 1, 3, Direction.WEST, "PRAÇA FECHADA", "por causa", "da chuva.", "Volte amanhã!");
+		placa(54, G + 1, 3, Direction.WEST, "praca");
 	}
 
-	void placa(int x, int y, int z, Direction d, String... t) {
+	void placa(int x, int y, int z, Direction d, String nome) {
 		por(x, y, z, Blocks.OAK_WALL_SIGN.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, d));
 		if (m.getBlockEntity(new BlockPos(x, y, z + dz)) instanceof SignBlockEntity s) {
-			for (int i = 0; i < t.length; i++) {
+			for (int i = 0; i < 4; i++) {
 				int k = i;
-				s.updateText(a -> a.setMessage(k, Component.literal(t[k])), true);
+				s.updateText(a -> a.setMessage(k, Component.translatable("placa.quemsonha." + nome + (k + 1))), true);
 			}
 			s.setWaxed(true);
 		}

@@ -66,7 +66,7 @@ class Parque {
 			b.por(x, G + 4, 10, Blocks.LANTERN);
 		}
 		b.caixa(7, G, 10, 12, G + 1, 10, Blocks.DARK_OAK_FENCE);
-		b.placa(9, G + 1, 9, Direction.NORTH, "PARQUE", "abre aos", "domingos", "");
+		b.placa(9, G + 1, 9, Direction.NORTH, "parque");
 		for (int x = -38; x <= 58; x++)
 			for (int z = 7; z <= 102; z++) {
 				if (z < 25 && !passagem(x))

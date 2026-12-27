@@ -39,7 +39,7 @@ Só que o seu cachorro vive seguindo um cheiro, e toda vez acha alguma coisa que
 
 ## Bom saber
 
-- **Idioma:** português do Brasil.
+- **Idioma:** o do seu Minecraft: português se ele estiver em português, inglês para os outros.
 - **Jogadores:** um.
 - **Controles:** as teclas de sempre do Minecraft. O botão direito do mouse faz tudo na história.
 - **Salvar:** dá para parar a qualquer hora e continuar depois.

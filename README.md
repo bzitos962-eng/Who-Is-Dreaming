@@ -2,7 +2,7 @@
 
 **English** · [Português](#quem-está-sonhando)
 
-**Download:** [WhoIsDreaming-1.0.0.jar](https://github.com/bzitos962-eng/Who-Is-Dreaming/raw/main/WhoIsDreaming-1.0.0.jar)
+**Download:** [WhoIsDreaming-1.0.1.jar](https://github.com/bzitos962-eng/Who-Is-Dreaming/raw/main/WhoIsDreaming-1.0.1.jar)
 
 # Who Is Dreaming?
 
@@ -57,7 +57,7 @@ But your dog keeps following a scent, and each time he finds something that nobo
 
 ## Good to know
 
-- **Language:** all the text in the game is in **Brazilian Portuguese**. There is no English translation yet.
+- **Language:** the game follows your Minecraft language: **Brazilian Portuguese** if it is set to Portuguese, **English** for everyone else. A few painted signs stay in Portuguese, as in any small town in Brazil.
 - **Players:** one.
 - **Controls:** the usual Minecraft keys. The right mouse button does everything in the story.
 - **Saving:** you can stop at any time and continue later.
@@ -117,7 +117,7 @@ Só que o seu cachorro vive seguindo um cheiro, e toda vez acha alguma coisa que
 
 ## Bom saber
 
-- **Idioma:** português do Brasil.
+- **Idioma:** o do seu Minecraft: português se ele estiver em português, inglês para os outros.
 - **Jogadores:** um.
 - **Controles:** as teclas de sempre do Minecraft. O botão direito do mouse faz tudo na história.
 - **Salvar:** dá para parar a qualquer hora e continuar depois.

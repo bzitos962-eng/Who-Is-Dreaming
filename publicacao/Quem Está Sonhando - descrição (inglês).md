@@ -57,7 +57,7 @@ But your dog keeps following a scent, and each time he finds something that nobo
 
 ## Good to know
 
-- **Language:** all the text in the game is in **Brazilian Portuguese**. There is no English translation yet.
+- **Language:** the game follows your Minecraft language: **Brazilian Portuguese** if it is set to Portuguese, **English** for everyone else. A few painted signs stay in Portuguese, as in any small town in Brazil.
 - **Players:** one.
 - **Controls:** the usual Minecraft keys. The right mouse button does everything in the story.
 - **Saving:** you can stop at any time and continue later.

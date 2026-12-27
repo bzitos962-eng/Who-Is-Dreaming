@@ -2,7 +2,7 @@ plugins {
     id 'net.fabricmc.fabric-loom-remap' version '1.19.7'
 }
 
-version = '1.0.0'
+version = '1.0.1'
 base.archivesName = 'WhoIsDreaming'
 
 // -Ppasta=build_teste monta em outra pasta: da para testar sem mexer no jogo que esta aberto

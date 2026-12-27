@@ -262,11 +262,20 @@ TELA = {
     "final1": "E você?", "final2": "Um dia, alguém vai tentar lembrar da sua voz, da sua risada, do seu jeito.", "final3": "O que você quer que lembrem sobre você?", "final4": "E você, de quem não quer esquecer nunca? Talvez seja uma boa hora de mandar um oi.", "botao_direito": "Botão direito", "quarto": "quarto", "sala": "sala", "cozinha": "cozinha", "agora": "Agora: %s (%s)"}
 COISA = {"pote_comida": "Pote de comida", "pote_agua": "Pote de água", "cama_cabeca": "Cama", "cama_pe": "Cama", "cortina": "Cortina", "livro": "Livro", "quadro": "Quadro", "planta": "Planta", "louca": "Louça", "pia": "Pia", "pia_banheiro": "Pia do banheiro", "espelho": "Espelho", "privada": "Privada", "box": "Box", "chuveiro": "Chuveiro", "fogao": "Fogão", "pao_mesa": "Pão quentinho", "letreiro": "Letreiro da padaria", "cartaz": "Cartaz", "jarra_pia": "Jarra", "armario": "Armário", "gancho": "Gancho da guia", "bolinha": "Bolinha", "roupa": "Roupa", "varal": "Varal", "sapatinho": "Sapatinho", "mesa": "Mesa", "cadeira": "Cadeira", "sofa": "Sofá", "berco": "Berço", "radio": "Rádio", "almofada": "Caminha", "banco_a": "Banco", "banco_b": "Banco", "vaso": "Vaso", "ferramentas": "Ferramentas", "balde": "Balde", "mala": "Mala", "bilhete": "Bilhete de trem", "trilho": "Trilho", "caminha": "Caminha", "placa_estacao": "Placa da estação", "relogio": "Relógio", "barco": "Barquinho", "boia": "Boia", "peca": "Peça do barquinho", "banco_m": "Banco", "barquinho": "Barquinho de papel", "racao_chao": "Ração", "bolo": "Bolo", "balao": "Balão", "leito": "Cama do hospital", "monitor": "Monitor", "soro": "Soro"}
 ITEM = {"racao": "Ração", "jarra": "Jarra", "jarra_cheia": "Jarra com água", "pao": "Pão", "paozinho": "Pãozinho", "guia": "Guia", "bebe": "Bebê", "i_livro": "Livro", "i_louca": "Louça", "i_sapatinho": "Sapatinho", "i_roupa_0": "Camisa", "i_roupa_1": "Toalha", "i_roupa_2": "Vestido", "i_bola": "Bolinha", "flores": "Flores", "balde": "Balde", "martelo": "Martelo", "tabua": "Tábua", "guia_boca": "Guia", "i_bilhete": "Bilhete de trem", "i_boia": "Boia", "remo": "Remos", "banquinho": "Banquinho", "pote_vazio": "Pote vazio", "pote_cheio": "Pote com água", "fatia": "Pedaço de bolo", "i_barquinho": "Barquinho de papel"}
-t = {}
-for pre, d in (("objetivo.quemsonha.", OBJ), ("faz.quemsonha.", FAZ), ("fala.quemsonha.", FALA), ("tela.quemsonha.", TELA), ("block.quemsonha.", COISA), ("item.quemsonha.", ITEM)):
-    t.update({pre + k: v for k, v in d.items()})
-t.update({"entity.quemsonha.cachorro": "Parceiro", "entity.quemsonha.pessoa": "Pessoa", "entity.quemsonha.bola": "Bolinha", "generator.quemsonha.bairro": "Quem Está Sonhando?"})
+PLACA = dict(parque1="PARQUE", parque2="abre aos", parque3="domingos", parque4="", praca1="PRAÇA FECHADA", praca2="por causa", praca3="da chuva.", praca4="Volte amanhã!", lago1="TRILHA DO LAGO", lago2="alagada", lago3="por causa", lago4="da chuva")
+RESTO = {"entity.quemsonha.cachorro": "Parceiro", "entity.quemsonha.pessoa": "Pessoa", "entity.quemsonha.bola": "Bolinha", "generator.quemsonha.bairro": "Quem Está Sonhando?"}
+
+def junta(*partes):
+    t = {pre + ".quemsonha." + k: v for pre, d in zip(("objetivo", "faz", "fala", "tela", "block", "item", "placa"), partes) for k, v in d.items()}
+    return {**t, **partes[-1]}
+
+import re, textos_en as en                         # o ingles fica em textos_en.py
+t, i = junta(OBJ, FAZ, FALA, TELA, COISA, ITEM, PLACA, RESTO), junta(en.OBJ, en.FAZ, en.FALA, en.TELA, en.COISA, en.ITEM, en.PLACA, en.RESTO)
+assert t.keys() == i.keys(), ("falta traduzir ou sobrou", t.keys() ^ i.keys())
+for k in t:
+    assert t[k].count("%s") == i[k].count("%s") and t[k].count("|") == i[k].count("|"), k
 A.mkdir(parents=True, exist_ok=True)
-for l in ("pt_br", "en_us"):                      # em outro idioma o jogo usa en_us: por enquanto, o mesmo texto em portugues
-    (A / f"{l}.json").write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf8")
-print(len(t), "textos")
+for l, x in (("pt_br", t), ("pt_pt", t), ("en_us", i)):    # qualquer outro idioma usa o en_us
+    (A / f"{l}.json").write_text(json.dumps(x, ensure_ascii=False, indent=1), encoding="utf8")
+quem = lambda x: {v.split("|")[0] for k, v in x.items() if "|" in v}
+print(len(t), "textos em cada idioma; quem fala:", quem(t), quem(i))
